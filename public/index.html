@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -6,9 +7,12 @@
     <title>Вход</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="auth-page">
     <div class="login-box">
         <h2>Вход</h2>
+
+        <div id="authNotification" class="notification" role="status"></div>
+
         <form id="loginForm">
             <input
                 type="text"
@@ -24,11 +28,13 @@
             >
             <button type="submit">Войти</button>
         </form>
+
         <p>
             Нет аккаунта?
             <a href="registration.html">Зарегистрироваться</a>
         </p>
     </div>
+
     <script src="auth.js"></script>
     <script src="login.js"></script>
 </body>

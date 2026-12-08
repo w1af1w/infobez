@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -9,17 +10,73 @@
 <body>
     <div class="login-box">
         <h2>Личный кабинет</h2>
+
         <div id="profileData" style="display: none;">
             <p style="margin-bottom: 20px;">
                 Вы вошли как:<br>
                 <strong id="userLogin" style="font-size: 18px; color: #333;"></strong>
             </p>
+
             <button id="activityBtn">Я активна</button>
             <button id="logoutBtn">Выйти</button>
         </div>
+
         <div id="loading" style="color: #777; margin: 20px 0;">
+            Загрузка...
+        </div>
+	<div id="notification" class="notification"></div>
+        <div id="storageSection" style="display: none;">
+            <h3>Файловое хранилище</h3>
+
+            <div id="storageMessage"></div>
+
+            <div>
+                <button id="backDirectoryBtn" style="display: none;">Назад</button>
+                <p id="currentPath">Корневая папка</p>
+            </div>
+
+            <h4>Создать папку</h4>
+            <form id="createDirectoryForm">
+                <input type="text" id="folderName" placeholder="Название папки" required>
+                <select id="folderClassification">
+                    <option value="0">Общий доступ (0)</option>
+                    <option value="1">Для сотрудников (1)</option>
+                    <option value="2">Конфиденциально (2)</option>
+                    <option value="3">Секретно (3)</option>
+                </select>
+                <button type="submit">Создать папку</button>
+            </form>
+
+            <h4>Загрузить файл</h4>
+            <form id="uploadFileForm">
+                <input type="file" id="fileInput" required>
+                <select id="fileClassification">
+                    <option value="0">Общий доступ (0)</option>
+                    <option value="1">Для сотрудников (1)</option>
+                    <option value="2">Конфиденциально (2)</option>
+                    <option value="3">Секретно (3)</option>
+                </select>
+                <button type="submit">Загрузить файл</button>
+            </form>
+
+            <h4>Папки</h4>
+            <div id="directoriesList"></div>
+
+            <h4>Файлы</h4>
+	    <div id="filesList"></div>
+	     <div id="confirmDialog" class="confirm-dialog" style="display: none;">
+    	     <p id="confirmText">Вы действительно хотите удалить файл?</p>
+    	     <button id="confirmYes">Удалить</button>
+    	     <button id="confirmNo">Отмена</button>
+	    </div>
+
+        <div id="adminSection" style="display: none;">
+            <h3>Управление пользователями</h3>
+            <div id="adminMessage"></div>
+            <div id="adminUsersList"></div>
         </div>
     </div>
+
     <script src="auth.js"></script>
     <script src="profile.js"></script>
 </body>

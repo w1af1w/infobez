@@ -17,6 +17,9 @@ const {
 } = require('./token');
 
 const { createAuthMiddleware } = require('./authMiddleware');
+const { initializeDatabase } = require('./database');
+const { createStorageRoutes } = require('./storageRoutes');
+const { createAdminRoutes } = require('./adminRoutes');
 
 const app = express();
 const PORT = 3000;
@@ -24,6 +27,7 @@ const PORT = 3000;
 const db = new DatabaseSync(
     path.join(__dirname, '..', 'database', 'bd_info.db')
 );
+initializeDatabase(db);
 
 db.exec(`
     CREATE TABLE IF NOT EXISTS sessions (
@@ -42,6 +46,8 @@ app.use(express.static(path.join(__dirname, '..', 'public')));
 app.use(cookieParser());
 
 const authenticateToken = createAuthMiddleware(db);
+app.use('/api/storage', createStorageRoutes(db, authenticateToken));
+app.use('/api/admin', createAdminRoutes(db, authenticateToken));
 
 const MAX_ATTEMPTS = 3;
 const BLOCK_TIME = 60 * 1000;
@@ -265,10 +271,11 @@ app.post('/login', async (req, res) => {
     }
 });
 
+
 // Получение профиля
 app.get('/profile', authenticateToken, (req, res) => {
     const user = db.prepare(
-        'SELECT login FROM users WHERE id = ?'
+        'SELECT login, clearance_level, is_admin FROM users WHERE id = ?'
     ).get(req.user.userId);
 
     if (!user) {
@@ -277,7 +284,11 @@ app.get('/profile', authenticateToken, (req, res) => {
         });
     }
 
-    res.json({ login: user.login });
+    res.json({
+        login: user.login,
+        clearanceLevel: user.clearance_level,
+        isAdmin: Number(user.is_admin) === 1
+    });
 });
 
 // Обновление токенов
@@ -369,11 +380,10 @@ app.post('/logout', (req, res) => {
 });
 
 if (require.main === module) {
-    app.listen(PORT, () => {
-        console.log(`Сервер запущен: http://localhost:${PORT}`);
+    app.listen(PORT, '0.0.0.0', () => {
+        console.log(`Сервер запущен на порту ${PORT}`);
     });
 }
-
 module.exports = {
     app,
     validateLogin,

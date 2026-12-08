@@ -1,4 +1,7 @@
+
 node_modules/
 .env
 *.db
 *.sqbpro
+storage/files/*
+!storage/files/.gitkeep

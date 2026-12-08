@@ -1,3 +1,11 @@
+
+function showAuthNotification(message, type = 'error') {
+    const notification = document.getElementById('authNotification');
+
+    notification.textContent = message;
+    notification.className = 'notification ' + type;
+}
+
 document.getElementById('registerForm').addEventListener('submit', async function(event) {
     event.preventDefault();
 
@@ -6,7 +14,7 @@ document.getElementById('registerForm').addEventListener('submit', async functio
     const password2 = document.getElementById('password2').value;
 
     if (password !== password2) {
-        alert('Пароли не совпадают!');
+        showAuthNotification('Пароли не совпадают!');
         return;
     }
 
@@ -24,9 +32,14 @@ document.getElementById('registerForm').addEventListener('submit', async functio
 
         const result = await response.json();
 
-        alert(result.message);
+        if (response.ok) {
+            showAuthNotification(result.message || 'Регистрация прошла успешно', 'success');
+            document.getElementById('registerForm').reset();
+        } else {
+            showAuthNotification(result.message || 'Не удалось зарегистрироваться');
+        }
     } catch (error) {
-        alert('Не удалось подключиться к серверу');
+        showAuthNotification('Не удалось подключиться к серверу');
         console.error(error);
     }
 });

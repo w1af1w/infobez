@@ -1,0 +1,15 @@
+
+services:
+  infobez:
+    build: .
+    container_name: infobez-server
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+    volumes:
+      - ./database:/app/database
+      - ./storage:/app/storage
+    restart: unless-stopped
